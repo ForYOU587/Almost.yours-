@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For My 11:11</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=DM+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column of night-sky text. A moon fills as the page is read, small in a sticky bar and large at the top. */
+:root {
+  --ink: #0a0e1f;
+  --silver: #e4e9f6;
+  --mute: #98a2c4;
+  --moon: #f3ecd6;
+  --glow: 240, 201, 135;
+  --moon-dark: #171f40;
+  --f-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --p: 0;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 120px 80px, rgba(255,255,255,.4) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 220px 160px, rgba(255,244,214,.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 60px 210px, rgba(255,255,255,.35) 50%, transparent 52%),
+    radial-gradient(1px 1px at 270px 40px, rgba(255,255,255,.45) 50%, transparent 52%),
+    radial-gradient(1px 1px at 90px 140px, rgba(200,214,255,.4) 50%, transparent 52%),
+    radial-gradient(1px 1px at 160px 20px, rgba(255,255,255,.3) 50%, transparent 52%);
+  background-size: 300px 260px, 300px 260px, 300px 260px, 300px 260px, 300px 260px, 211px 197px, 211px 197px;
+  color: var(--silver);
+  font-family: var(--f-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin: 0;
+  min-height: 100%;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--ink);
+}
+
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: rgba(10, 14, 31, .86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.bar-in {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-block: .7rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  font-size: .8125rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.moon {
+  --s: 30px;
+  position: relative;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--moon-dark);
+  box-shadow: 0 0 calc(var(--p) * 50px) calc(var(--p) * 6px) rgba(var(--glow), calc(var(--p) * .45));
+}
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 66%, rgba(120, 110, 80, .28) 0 9%, transparent 10%),
+    radial-gradient(circle at 36% 40%, rgba(120, 110, 80, .22) 0 13%, transparent 14%),
+    radial-gradient(circle at 70% 28%, rgba(120, 110, 80, .2) 0 6%, transparent 7%),
+    radial-gradient(circle at 35% 35%, #fffdf2, var(--moon) 55%, #cfc6a6);
+}
+.moon i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--moon-dark);
+  transform: translateX(calc(18% + var(--p) * 90%));
+}
+.moon.big { --s: min(48vw, 180px); }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-block: 2rem 5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: .8125rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 10vw, 3.6rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p { margin: 0; max-width: 34rem; }
+
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding-block: .4rem;
+}
+.reason h2 {
+  margin: 0 0 .25rem;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  color: rgb(var(--glow));
+}
+
+.pull {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 7vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  padding-block: .6rem;
+}
+
+.ask {
+  margin-top: 1.5rem;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.3rem, 9.5vw, 3.4rem);
+  line-height: 1.1;
+  color: rgb(var(--glow));
+}
+
+.reply { color: var(--mute); }
+
+.sign {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--silver);
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <span class="moon" aria-hidden="true"><i></i></span>
+    <span>A letter for My 11:11</span>
+  </div>
+</header>
+
+<main>
+  <div class="moon big" role="img" aria-label="A moon that fills as you scroll"><i></i></div>
+
+  <p class="eyebrow">For My 11:11 &middot; written at night</p>
+  <h1>My 11:11, I like you, and this is why.</h1>
+
+  <p>I am saying it plainly because you deserve to hear it plainly. I like you. It did not happen in one moment. It grew from the small things I notice about you.</p>
+
+  <div class="reasons">
+    <div class="reason">
+      <h2>Your music</h2>
+      <p>You love music, and even your bio is a song title. Someone who listens that closely feels things deeply, and I like that about you.</p>
+    </div>
+    <div class="reason">
+      <h2>Vijay and your movies</h2>
+      <p>You love movies, and you love Vijay. That side of you makes me smile every time it shows.</p>
+    </div>
+    <div class="reason">
+      <h2>The way you care</h2>
+      <p>You care about people openly. It is the first thing I notice about you, and the thing I admire most.</p>
+    </div>
+    <div class="reason">
+      <h2>Your heart</h2>
+      <p>You are emotional, and you let yourself be. That honesty is rare, and it makes you easy to trust.</p>
+    </div>
+    <div class="reason">
+      <h2>Your humour</h2>
+      <p>You are funny. Your sense of humour makes ordinary moments better, and I look forward to it.</p>
+    </div>
+  </div>
+
+  <p class="pull">I like who you are, all of it.</p>
+
+  <p>I would like to know you better, and I would like it to be you and me. If you feel even a little of this, tell me.</p>
+
+  <p class="ask">Agar tum saath ho?</p>
+
+  <p class="reply">Reply to me wherever this link reached you.</p>
+
+  <p class="sign">&mdash; the one who notices</p>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function update() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+    root.style.setProperty("--p", p.toFixed(3));
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+</script>
+
+</body>
+</html>
